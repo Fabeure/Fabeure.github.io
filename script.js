@@ -103,19 +103,19 @@
 
   /* Project fan */
   var GH = 'https://api.iconify.design/ri/github-line.svg', EXT = 'https://api.iconify.design/ri/external-link-line.svg';
+  var LOCK = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg>';
   var projects = [
     { title: 'AI-Generated Test Suites', where: 'Medius · 2023 – 2025', tech: ['Python', 'LLMs', 'CI/CD'],
       desc: ['Generated test suites with LLMs inside custom CI/CD pipelines, all powered by Python.',
-        'Cut testing cycle times by <strong>30%</strong> on production services.'], links: [] },
+        'Cut testing cycle times by <strong>30%</strong> on production services.'], links: [], locked: true },
     { title: 'Legal-Rate Monitoring Agent', where: 'Medius · 2025', tech: ['.NET', 'AI agent', 'Web search', 'Microsoft Teams'],
       desc: ['Custom AI agent that searches the web for <strong>legal rate updates</strong> across several scopes of Medius.',
         '<strong>.NET</strong> infrastructure triggers the agent automatically and handles its responses.',
-        'Results land as notifications in <strong>Microsoft Teams</strong>.'], links: [] },
+        'Results land as notifications in <strong>Microsoft Teams</strong>.'], links: [], locked: true },
     { title: 'PAI Hybrid RAG', where: 'Neuroflash · 2026', tech: ['Go', 'Postgres', 'pgvector', 'BM25', 'RRF', 'MCP'],
       desc: ['Production-scale hybrid RAG design for the company\'s internal Claude platform: p95 &lt; 1 s SLO, <strong>pgvector with HNSW</strong> on Cloud Run.',
-        'Go retrieval prototype: type-aware chunking, <strong>BM25 + vector</strong> fused with Reciprocal Rank Fusion, re-ranking, permission filtering and PII redaction.',
-        'Golden-set eval lifted <strong>nDCG@5 from 0.08 to 0.90</strong>, with zero permission leaks.'],
-      links: [{ icon: EXT, label: 'Read the deep dive', url: '#deep-dive' }] },
+        'Go retrieval prototype: type-aware chunking, <strong>BM25 + vector</strong> fused with Reciprocal Rank Fusion, re-ranking, permission filtering and PII redaction.'],
+      links: [], locked: true },
     { title: 'Studyflux', where: 'Side project', tech: ['React', '.NET 8', 'PyTorch', 'scikit-learn'],
       desc: ['LLM-powered website that helps students learn efficiently, with customized content generation and custom parsing.',
         'Designed and built the UI from scratch, boosting engagement by <strong>35%</strong>.',
@@ -126,7 +126,7 @@
         { icon: GH, label: 'Backend on GitHub', url: 'https://github.com/Fabeure/StudyfiedBackend' }] },
     { title: 'Knowledge Platform for Humans and Agents', where: 'Neuroflash · 2026', tech: ['Go', 'MCP', 'Next.js'],
       desc: ['Knowledge-sharing platform accessible to both people and AI agents.',
-        'Built with <strong>Go</strong>, <strong>MCP</strong> servers and <strong>Next.js</strong>.'], links: [] },
+        'Built with <strong>Go</strong>, <strong>MCP</strong> servers and <strong>Next.js</strong>.'], links: [], locked: true },
     { title: 'Bitmaze', where: 'Side project', tech: ['Python', 'Neural networks', 'Genetic algorithms'],
       desc: ['Evolution-driven pathfinding simulation: <strong>50-agent populations</strong> evolve over generations to solve navigation challenges.',
         'Full genetic algorithm pipeline with elitism (top 5%), tournament selection and adaptive mutation rates.',
@@ -166,7 +166,7 @@
   function fillDetails(p) {
     $('#det-where').textContent = p.where;
     $('#det-title').textContent = p.title;
-    $('#det-links').innerHTML = p.links.map(function (l) {
+    $('#det-links').innerHTML = p.locked ? '<span class="lock-pill" title="Professional work happens in private repos">' + LOCK + 'Private repo</span>' : p.links.map(function (l) {
       var ext = l.url.charAt(0) !== '#';
       return '<a href="' + l.url + '"' + (ext ? ' target="_blank" rel="noopener"' : '') + ' class="ib ib-md" aria-label="' + l.label + '" title="' + l.label + '"><img src="' + l.icon + '" alt=""></a>';
     }).join('');
@@ -203,19 +203,6 @@
       setTimeout(function () { cards.forEach(function (c) { c.style.transitionDelay = ''; }); }, 900);
     }, { threshold: 0.35 });
     fanIO.observe(fan);
-  }
-
-  /* Deep dive bars grow in when seen */
-  var viz = $('#dive-viz');
-  if (viz && !reduceMotion) {
-    var bars = $$('.bar i', viz);
-    bars.forEach(function (b) { b.style.setProperty('--s', '0'); });
-    var vizIO = new IntersectionObserver(function (en) {
-      if (!en[0].isIntersecting) return;
-      vizIO.disconnect();
-      bars.forEach(function (b, i) { setTimeout(function () { b.style.setProperty('--s', '1'); }, 250 + i * 350); });
-    }, { threshold: 0.5 });
-    vizIO.observe(viz);
   }
 
   /* Copy email */

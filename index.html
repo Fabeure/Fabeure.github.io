@@ -35,7 +35,6 @@
         <a href="#experience" class="nav-a" data-s="experience">Experience</a>
         <a href="#projects" class="nav-a" data-s="projects">Projects</a>
         <a href="#skills" class="nav-a" data-s="skills">Skills</a>
-        <a href="#deep-dive" class="nav-a" data-s="deep-dive">Deep dive</a>
         <a href="#impact" class="nav-a" data-s="impact">Impact</a>
         <a href="#education" class="nav-a" data-s="education">Education</a>
         <a href="resume.pdf" class="nav-cta" target="_blank" rel="noopener">Resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4z"/></svg></a>
@@ -59,7 +58,6 @@
   <a href="#experience">experience</a>
   <a href="#projects">projects</a>
   <a href="#skills">skills</a>
-  <a href="#deep-dive">deep dive</a>
   <a href="#impact">impact</a>
   <a href="#education">education</a>
   <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
@@ -91,8 +89,8 @@
 
         <p class="hero-p hero-a d4">
           I'm a full-stack engineer who ships AI to production, and I go by <strong>@Fabeure</strong> on GitHub.
-          I'm currently a <strong>Software Engineer</strong> at <strong>Neuroflash</strong>, building Claude tooling, an MCP-based knowledge platform
-          and a hybrid RAG system whose retrieval prototype lifted <strong>nDCG@5 from 0.08 to 0.90</strong>.
+          I'm currently a <strong>Software Engineer</strong> at <strong>Neuroflash</strong>, working full-stack across different projects:
+          <strong>AI products</strong>, internal tools and the company's <strong>main app</strong>.
           Before that I spent two years at <strong>Medius</strong> building .NET, NestJS and Azure APIs that serve <strong>millions of requests a day</strong>.
         </p>
         <p class="hero-p hero-a d5">
@@ -107,7 +105,7 @@
       <div class="hero-canvas">
         <div class="graph-frame">
           <canvas id="graph" role="img" aria-label="Animation of hybrid retrieval: a query is matched by keyword and vector search, and the results are fused into a ranked top five."></canvas>
-          <div class="graph-cap" aria-hidden="true"><span>bm25 + vector · rrf</span><span>nDCG@5 <b>0.90</b></span></div>
+          <div class="graph-cap" aria-hidden="true"><span>bm25 + vector · rrf</span><span>fused <b>top 5</b></span></div>
         </div>
       </div>
     </div>
@@ -127,7 +125,7 @@
       <div class="exp-c" role="button" tabindex="0" aria-expanded="true" aria-controls="exp-1">
         <div class="tl-dot"></div>
         <div class="exp-inner">
-          <div class="exp-logo" aria-hidden="true">N</div>
+          <div class="exp-logo" aria-hidden="true"><img src="logos/neuroflash.png" alt="" width="30" height="30"></div>
           <div style="flex:1;min-width:0">
             <div class="exp-dt">Neuroflash GmbH · Germany (Remote)</div>
             <h3 class="exp-role">Software Engineer</h3>
@@ -137,7 +135,7 @@
               <div class="bul"><span>Developed <strong>custom Claude tooling</strong> that speeds up employees' daily tasks.</span></div>
               <div class="bul"><span>Set up a <strong>human / agent accessible platform</strong> for knowledge sharing, built with <strong>Go</strong>, <strong>MCPs</strong> and <strong>Next.js</strong>.</span></div>
               <div class="bul"><span>Designed a production-scale <strong>hybrid RAG system</strong> for PAI, the company's internal Claude-based AI platform (p95 &lt; 1 s SLO, Postgres + pgvector with HNSW on Cloud Run), and built a working <strong>Go prototype</strong> of its retrieval layer.</span></div>
-              <div class="bul"><span>Built a golden-set retrieval eval with per-stage ablations, lifting <strong>nDCG@5 from 0.08 to 0.90</strong> on 35 cases with zero permission leaks.</span></div>
+              <div class="bul"><span>Built a golden-set retrieval eval with per-stage ablations and <strong>zero permission leaks</strong>.</span></div>
               <div class="bul"><span>Integrated company tools with external services such as <strong>HubSpot</strong>, <strong>GitHub</strong> and <strong>Stripe</strong>.</span></div>
               <div class="bul"><span>Maintained the company's main app across <strong>backend, frontend and DevOps</strong> tickets.</span></div>
             </div></div></div>
@@ -148,7 +146,7 @@
       <div class="exp-c" role="button" tabindex="0" aria-expanded="false" aria-controls="exp-2">
         <div class="tl-dot"></div>
         <div class="exp-inner">
-          <div class="exp-logo" aria-hidden="true">M</div>
+          <div class="exp-logo exp-logo-medius" aria-hidden="true"><svg viewBox="0 0 51.296 51.296"><g transform="translate(-211.034 -246.461)"><path fill="currentColor" d="M236.681 297.757a25.648 25.648 0 1 1 25.648-25.648 25.677 25.677 0 0 1-25.648 25.648zm0-45.6a19.951 19.951 0 1 0 19.95 19.951 19.974 19.974 0 0 0-19.949-19.95z"/><circle cx="236.681" cy="272.109" r="11.312" fill="#e3000f"/></g></svg></div>
           <div style="flex:1;min-width:0">
             <div class="exp-dt">Medius (formerly Expensya) · Poland (Remote)</div>
             <h3 class="exp-role">Fullstack Engineer</h3>
@@ -168,7 +166,7 @@
       <div class="exp-c" role="button" tabindex="0" aria-expanded="false" aria-controls="exp-3">
         <div class="tl-dot"></div>
         <div class="exp-inner">
-          <div class="exp-logo" aria-hidden="true">M</div>
+          <div class="exp-logo exp-logo-medius" aria-hidden="true"><svg viewBox="0 0 51.296 51.296"><g transform="translate(-211.034 -246.461)"><path fill="currentColor" d="M236.681 297.757a25.648 25.648 0 1 1 25.648-25.648 25.677 25.677 0 0 1-25.648 25.648zm0-45.6a19.951 19.951 0 1 0 19.95 19.951 19.974 19.974 0 0 0-19.949-19.95z"/><circle cx="236.681" cy="272.109" r="11.312" fill="#e3000f"/></g></svg></div>
           <div style="flex:1;min-width:0">
             <div class="exp-dt">Medius · Poland (Remote)</div>
             <h3 class="exp-role">AI Engineer, Internship</h3>
@@ -191,10 +189,11 @@
 <section id="projects" class="anch section" style="background:var(--bg0)">
   <div class="container">
     <h2 class="sec-title">Things I've <em>Built</em></h2>
-    <p class="sec-sub">Production systems and side projects. Pick a card to see what it does and what it runs on.</p>
+    <p class="sec-sub">Professional work happens in private repos, so those cards are locked. Pick any card to see what it does and what it runs on.</p>
 
     <div class="proj-fan" id="fan">
       <button class="proj-fan-card" type="button" aria-pressed="false">
+        <span class="proj-lock" title="Private repo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="vh">Private repo.</span></span>
         <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
           <rect x="34" y="40" width="152" height="140" rx="8" opacity=".5"/>
           <path d="M34 62h152" opacity=".5"/>
@@ -207,6 +206,7 @@
       </button>
 
       <button class="proj-fan-card" type="button" aria-pressed="false">
+        <span class="proj-lock" title="Private repo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="vh">Private repo.</span></span>
         <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
           <circle cx="96" cy="100" r="54" opacity=".6"/>
           <ellipse cx="96" cy="100" rx="24" ry="54" opacity=".45"/><path d="M96 46v108M42 100h108M50 72h92M50 128h92" opacity=".35"/>
@@ -219,6 +219,7 @@
       </button>
 
       <button class="proj-fan-card" type="button" aria-pressed="false">
+        <span class="proj-lock" title="Private repo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="vh">Private repo.</span></span>
         <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
           <g opacity=".4"><path d="M44 112 92 58M44 112l58 6M44 112l40 58M44 112l112-62" stroke-dasharray="3 4"/><path d="m44 112 76 30M44 112l126 4M44 112l64 64"/></g>
           <circle cx="44" cy="112" r="14" opacity=".35"/><circle cx="44" cy="112" r="6" fill="currentColor" stroke="none"/>
@@ -242,6 +243,7 @@
       </button>
 
       <button class="proj-fan-card" type="button" aria-pressed="false">
+        <span class="proj-lock" title="Private repo"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3"/></svg><span class="vh">Private repo.</span></span>
         <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
           <g opacity=".45"><path d="m110 104-58-40M110 104l60-42M110 104l-66 40M110 104l70 36M110 104l-24 74M110 104l30 72"/></g>
           <circle cx="110" cy="104" r="22" fill="var(--bg0)"/><circle cx="110" cy="104" r="30" opacity=".3"/>
@@ -385,48 +387,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<div class="divider"></div>
-
-<section id="deep-dive" class="anch section" style="background:var(--bg1)">
-  <div class="container">
-    <h2 class="sec-title">From 0.08 to <em>0.90</em></h2>
-    <p class="sec-sub">How a hybrid retrieval prototype beat keyword search on a golden-set eval.</p>
-
-    <article class="card-accent dive up">
-      <div class="dive-viz" id="dive-viz">
-        <div>
-          <div class="bar-label dim"><span>Existing keyword search</span><b>0.08</b></div>
-          <div class="bar dim"><i style="--w:8%"></i></div>
-        </div>
-        <div>
-          <div class="bar-label"><span>Hybrid + RRF + re-rank</span><b>0.90</b></div>
-          <div class="bar"><i style="--w:90%"></i></div>
-        </div>
-        <p class="dive-axis">nDCG@5 · 35-case golden set</p>
-        <div class="pipe" aria-label="Pipeline: chunking, BM25 and vector retrieval, reciprocal rank fusion, re-ranking, permission and PII filtering, delivery to Claude Code">
-          <span>chunk</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
-          <span>bm25 + vector</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
-          <span>rrf</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
-          <span>re-rank</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
-          <span>permissions · pii</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
-          <span>claude code</span>
-        </div>
-      </div>
-      <div class="dive-body">
-        <h3>Hybrid retrieval for PAI, Neuroflash's internal Claude platform</h3>
-        <p>I designed a production-scale hybrid RAG system sized for the sales team (p95 &lt; 1 s SLO, Postgres + pgvector with HNSW on Cloud Run), then built a working Go prototype of the retrieval layer and measured it against a golden set.</p>
-        <div class="det-desc">
-          <div class="bul"><span>Type-aware chunking, <strong>BM25 + vector retrieval</strong> fused with <strong>Reciprocal Rank Fusion</strong>, then re-ranking.</span></div>
-          <div class="bul"><span><strong>Permission filtering</strong>, <strong>PII redaction</strong> and prompt-injection flags before anything reaches the model.</span></div>
-          <div class="bul"><span>Delivered to Claude Code through a <strong>prompt hook</strong> and an <strong>MCP tool</strong>.</span></div>
-          <div class="bul"><span>Per-stage ablations: <strong>zero permission leaks</strong> and <strong>no false context injections</strong>.</span></div>
-        </div>
-        <div class="chips-wrap"><span class="mchip">nDCG@5 0.08 → 0.90</span><span class="mchip">0 permission leaks</span><span class="mchip">p95 &lt; 1 s SLO</span></div>
-      </div>
-    </article>
   </div>
 </section>
 
