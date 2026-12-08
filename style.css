@@ -250,7 +250,7 @@ main{position:relative;z-index:1}
 .chips-wrap{display:flex;gap:6px;flex-wrap:wrap}
 
 .bul{display:flex;gap:10px;align-items:flex-start;font-size:.8rem;color:var(--t2);line-height:1.65}
-.bul::before{content:'›';color:var(--accent);font-size:.85rem;margin-top:1px;flex-shrink:0;font-weight:700}
+.bul::before{content:'';width:14px;height:14px;margin-top:.22em;flex-shrink:0;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z'/%3E%3C/svg%3E") center/contain no-repeat}
 .bul strong{color:var(--t0)}
 
 .scat{font-family:var(--mono);font-size:.6875rem;font-weight:600;letter-spacing:.15em;text-transform:uppercase;color:var(--t2);display:flex;align-items:center;gap:8px;margin-bottom:.9rem}
