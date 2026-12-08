@@ -74,7 +74,7 @@
   $$('.up,.lft,.rgt,.sfade').forEach(function (el) { revIO.observe(el); });
 
   /* Typewriter */
-  var words = ['Full-stack engineer', 'Ships AI to production', 'AI agents · LLM systems', 'Agents · RAG · Evals', '.NET · Go · TypeScript'];
+  var words = ['Full-stack engineer', 'Ships AI to production', 'AI agents · LLM systems', 'Frontend · Backend · DevOps', '.NET · Go · TypeScript'];
   var typ = $('#typ');
   if (typ && !reduceMotion) {
     var wi = 0, ci = words[0].length, del = true;
@@ -218,32 +218,30 @@
 
   $('#year').textContent = new Date().getFullYear();
 
-  /* Hero graph: a query fans out to keyword (dashed) and vector (solid) matches, RRF fuses them into a ranked top five */
+  /* Hero: Saber + Claude send work to each part of the stack in turn until all of it is shipped */
   var cv = $('#graph');
   if (!cv) return;
   var ctx = cv.getContext('2d');
+  var capNow = $('#cap-now'), capText = '';
   var W = 0, H = 0, ink = '#fff', bg = '#000', running = false, raf = 0, t0 = 0;
-  var CYCLE = 7.2;
-  var seed = 7;
-  function rnd() { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; }
-  var nodes = [];
-  for (var n = 0; n < 34; n++) nodes.push({ x: 0.3 + rnd() * 0.62, y: 0.1 + rnd() * 0.72, p: rnd() * 6.28, s: 0.4 + rnd() * 0.6 });
-  var Q = { x: 0.15, y: 0.46 };
-  var plan;
-
-  function newPlan() {
-    var idx = nodes.map(function (_, i) { return i; });
-    idx.sort(function () { return rnd() - 0.5; });
-    var kw = idx.slice(0, 6);
-    var vec = idx.slice(3, 10).sort(function (a, b) { return dist(nodes[a]) - dist(nodes[b]); });
-    var score = {};
-    kw.forEach(function (i, r) { score[i] = (score[i] || 0) + 1 / (60 + r); });
-    vec.forEach(function (i, r) { score[i] = (score[i] || 0) + 1 / (60 + r); });
-    var top = Object.keys(score).sort(function (a, b) { return score[b] - score[a]; }).slice(0, 5).map(Number);
-    plan = { kw: kw, vec: vec, top: top };
-  }
-  function dist(nd) { return Math.hypot(nd.x - Q.x, nd.y - Q.y); }
-  function ease(x) { x = Math.min(1, Math.max(0, x)); return 1 - Math.pow(1 - x, 3); }
+  var START = 0.4, STEP = 1.3, TRAVEL = 0.6, DONE = START + 6 * STEP, CYCLE = DONE + 2, STILL = DONE + 1.2;
+  function P(d) { return new Path2D(d); }
+  var DOMAINS = [
+    { name: 'frontend', stack: 'react', icon: P('M3 5h18v14H3z M3 9h18 M6 7h.01 M9 7h.01') },
+    { name: 'backend', stack: '.net · go', icon: P('M4 4h16v6H4z M4 14h16v6H4z M8 7h.01 M8 17h.01') },
+    { name: 'devops', stack: 'terraform', icon: P('M12 12c-2-2.67-4-4-6-4a4 4 0 1 0 0 8c2 0 4-1.33 6-4zm0 0c2 2.67 4 4 6 4a4 4 0 0 0 0-8c-2 0-4 1.33-6 4z') },
+    { name: 'data', stack: 'postgres', icon: P('M3 5a9 3 0 1 0 18 0a9 3 0 1 0-18 0 M3 5v14a9 3 0 0 0 18 0V5 M3 12a9 3 0 0 0 18 0') },
+    { name: 'ml', stack: 'neural nets', icon: P('M7 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M7 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M14 12a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M21 6a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M21 18a2 2 0 1 1-4 0a2 2 0 1 1 4 0 M6.5 7.3L10.5 10.7 M13.5 10.7L17.5 7.3 M6.5 16.7L10.5 13.3 M13.5 13.3L17.5 16.7') },
+    { name: 'agents', stack: 'llms · mcp', icon: P('M6 8h12a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z M12 8V4 M9 13v2 M15 13v2') }
+  ];
+  var PROMPT = P('M7 8l4 4-4 4 M13 16h4'), CHECK = P('M7.5 12.5l3 3 6-6.5');
+  var SPARK = P('M12 2c.6 5.4 4.6 9.4 10 10-5.4.6-9.4 4.6-10 10-.6-5.4-4.6-9.4-10-10 5.4-.6 9.4-4.6 10-10z');
+  DOMAINS.forEach(function (d, i) { var a = (i * 60 - 120) * Math.PI / 180; d.ax = Math.cos(a); d.ay = Math.sin(a); d.p = i * 1.7; });
+  var order = [0, 1, 2, 3, 4, 5];
+  function shuffle() { for (var i = 5; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), x = order[i]; order[i] = order[j]; order[j] = x; } }
+  function clamp(x) { return Math.min(1, Math.max(0, x)); }
+  function ease(x) { return 1 - Math.pow(1 - clamp(x), 3); }
+  function eio(x) { x = clamp(x); return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
   function readColors() {
     var cs = getComputedStyle(root);
     ink = cs.getPropertyValue('--t0').trim() || '#fff';
@@ -254,99 +252,142 @@
     W = r.width; H = r.height;
     cv.width = Math.round(W * d); cv.height = Math.round(H * d);
     ctx.setTransform(d, 0, 0, d, 0, 0);
-    if (!running) draw(4.4);
+    if (!running) draw(STILL);
   }
-  function pos(nd, time) {
-    return { x: (nd.x + Math.sin(time * 0.35 * nd.s + nd.p) * 0.012) * W, y: (nd.y + Math.cos(time * 0.3 * nd.s + nd.p) * 0.012) * H };
+  function glyph(path, x, y, size, color, alpha, lw, rot) {
+    if (alpha <= 0) return;
+    var s = size / 24;
+    ctx.save();
+    ctx.translate(x, y);
+    if (rot) ctx.rotate(rot);
+    ctx.scale(s, s);
+    ctx.translate(-12, -12);
+    ctx.globalAlpha = alpha;
+    if (lw) { ctx.strokeStyle = color; ctx.lineWidth = lw / s; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.stroke(path); }
+    else { ctx.fillStyle = color; ctx.fill(path); }
+    ctx.restore();
   }
-  function line(a, b, prog, alpha, dashed, lw) {
-    if (prog <= 0 || alpha <= 0) return;
+  function disc(x, y, r, color, alpha, stroke) {
+    if (alpha <= 0) return;
     ctx.save();
     ctx.globalAlpha = alpha;
-    ctx.lineWidth = lw;
-    ctx.setLineDash(dashed ? [3 * lw, 4 * lw] : []);
-    ctx.beginPath();
-    ctx.moveTo(a.x, a.y);
-    ctx.lineTo(a.x + (b.x - a.x) * prog, a.y + (b.y - a.y) * prog);
-    ctx.stroke();
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.283);
+    if (stroke) { ctx.strokeStyle = color; ctx.lineWidth = stroke; ctx.stroke(); } else { ctx.fillStyle = color; ctx.fill(); }
     ctx.restore();
+  }
+  function caption(t) {
+    if (!capNow) return;
+    var d = DOMAINS[order[Math.max(0, Math.min(5, Math.floor((t - START) / STEP)))]];
+    var txt = t >= DONE ? '<b>full stack</b> · shipped' : '<b>' + d.name + '</b> · ' + d.stack;
+    if (txt === capText) return;
+    capText = txt;
+    capNow.innerHTML = txt;
+    if (running && capNow.animate) capNow.animate([{ opacity: 0, filter: 'blur(2px)' }, { opacity: 1, filter: 'blur(0)' }], { duration: 220, easing: 'ease-out' });
   }
   function draw(t, clock) {
     clock = clock === undefined ? t : clock;
-    var k = W / 340, lw = Math.max(0.6, 1 * k);
+    var k = Math.max(W / 340, 0.45), lw = Math.max(0.7, k), big = W > 200;
+    var cx = W / 2, cy = (big ? 0.45 : 0.5) * H, R = 0.32 * W, rn = 18 * k, rc = 24 * k, ro = rc + 13 * k;
+    var end = 1 - ease((t - CYCLE + 0.7) / 0.6);
     ctx.clearRect(0, 0, W, H);
-    ctx.strokeStyle = ink; ctx.fillStyle = ink;
-    var fadeOut = 1 - ease((t - 6.2) / 0.9);
-    var q = { x: Q.x * W, y: Q.y * H };
-    var dim = 1 - 0.75 * ease((t - 3.2) / 0.6);
-    var isTop = {};
-    plan.top.forEach(function (i, r) { isTop[i] = r + 1; });
 
-    plan.kw.forEach(function (i, r) {
-      var pr = ease((t - 0.7 - r * 0.12) / 0.7);
-      line(q, pos(nodes[i], clock), pr, 0.55 * fadeOut * (isTop[i] ? 1 : dim), true, lw);
+    var st = [], lastSend = -1;
+    order.forEach(function (di, i) {
+      var s = START + i * STEP, a = s + TRAVEL;
+      if (t >= s) lastSend = s;
+      st[di] = { tr: eio((t - s) / TRAVEL), flash: t >= a ? 1 - ease((t - a) / 0.8) : 0, ship: ease((t - a) / 0.35) * end, ring: t >= a ? (t - a) / 0.9 : -1 };
     });
-    plan.vec.forEach(function (i, r) {
-      var pr = ease((t - 1.6 - r * 0.1) / 0.7);
-      line(q, pos(nodes[i], clock), pr, 0.7 * fadeOut * (isTop[i] ? 1 : dim), false, lw);
+    var pts = DOMAINS.map(function (d) {
+      return { x: cx + d.ax * R + Math.sin(clock * 0.6 + d.p) * 2 * k, y: cy + d.ay * R + Math.cos(clock * 0.5 + d.p) * 2 * k };
     });
 
-    nodes.forEach(function (nd, i) {
-      var p = pos(nd, clock), hit = plan.kw.indexOf(i) > -1 || plan.vec.indexOf(i) > -1;
-      ctx.globalAlpha = hit ? 0.35 + 0.5 * ease((t - 1) / 1.5) * fadeOut + 0.35 * (1 - fadeOut) : 0.28;
-      ctx.beginPath(); ctx.arc(p.x, p.y, (hit ? 2.4 : 1.7) * Math.max(k, 0.6), 0, 6.283); ctx.fill();
-    });
-    ctx.globalAlpha = 1;
+    ctx.save();
+    ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.globalAlpha = 0.1;
+    ctx.setLineDash([2 * k, 6 * k]); ctx.lineDashOffset = -clock * 8;
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, 6.283); ctx.stroke();
+    ctx.restore();
 
-    var rk = ease((t - 3.4) / 0.6) * fadeOut;
-    if (rk > 0) {
-      ctx.font = '600 ' + Math.max(8, Math.round(10 * k)) + 'px "JetBrains Mono", monospace';
-      ctx.textBaseline = 'middle';
-      plan.top.forEach(function (i, r) {
-        var p = pos(nodes[i], clock), a = ease((t - 3.4 - r * 0.15) / 0.5) * fadeOut;
-        if (a <= 0) return;
-        ctx.globalAlpha = a;
-        ctx.lineWidth = lw;
-        ctx.beginPath(); ctx.arc(p.x, p.y, (5 + 4 * a) * Math.max(k, 0.6), 0, 6.283); ctx.stroke();
-        ctx.beginPath(); ctx.arc(p.x, p.y, 3 * Math.max(k, 0.6), 0, 6.283); ctx.fill();
-        if (W > 200) ctx.fillText(String(r + 1), p.x + 12 * k, p.y - 9 * k);
-      });
-      ctx.globalAlpha = 1;
+    var all = ease((t - DONE - 0.1) / 0.6) * end;
+    if (all > 0) {
+      ctx.save();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.globalAlpha = 0.45 * all;
+      ctx.beginPath();
+      pts.forEach(function (p, i) { if (i) ctx.lineTo(p.x, p.y); else ctx.moveTo(p.x, p.y); });
+      ctx.closePath(); ctx.stroke();
+      ctx.restore();
     }
 
-    var pulse = (clock * 0.9) % 1;
-    ctx.globalAlpha = (1 - pulse) * 0.5;
-    ctx.lineWidth = lw;
-    ctx.beginPath(); ctx.arc(q.x, q.y, (8 + pulse * 22) * Math.max(k, 0.5), 0, 6.283); ctx.stroke();
-    ctx.globalAlpha = 1;
-    ctx.beginPath(); ctx.arc(q.x, q.y, 6 * Math.max(k, 0.6), 0, 6.283); ctx.fill();
-    ctx.fillStyle = bg;
-    ctx.beginPath(); ctx.arc(q.x, q.y, 2.2 * Math.max(k, 0.6), 0, 6.283); ctx.fill();
-    if (W > 200) {
-      ctx.fillStyle = ink; ctx.globalAlpha = 0.6;
-      ctx.font = '600 ' + Math.round(9 * k) + 'px "JetBrains Mono", monospace';
-      ctx.textBaseline = 'middle';
-      ctx.fillText('query', q.x - 14 * k, q.y + 24 * k);
-      ctx.globalAlpha = 1;
+    pts.forEach(function (p, di) {
+      var s = st[di], dx = p.x - cx, dy = p.y - cy, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len;
+      var x0 = cx + ux * (ro + 7 * k), y0 = cy + uy * (ro + 7 * k), x1 = p.x - ux * (rn + 3 * k), y1 = p.y - uy * (rn + 3 * k);
+      ctx.save();
+      ctx.strokeStyle = ink; ctx.lineWidth = lw; ctx.lineCap = 'round';
+      ctx.globalAlpha = 0.16; ctx.setLineDash([3 * k, 4 * k]);
+      ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(x1, y1); ctx.stroke();
+      ctx.setLineDash([]);
+      if (s.tr > 0 && end > 0) {
+        var px = x0 + (x1 - x0) * s.tr, py = y0 + (y1 - y0) * s.tr;
+        ctx.globalAlpha = (s.tr < 1 ? 0.85 : 0.35 + 0.5 * s.flash) * end;
+        ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(px, py); ctx.stroke();
+        if (s.tr < 1) disc(px, py, 2.6 * k, ink, 1);
+      }
+      ctx.restore();
+    });
+
+    pts.forEach(function (p, di) {
+      var s = st[di], d = DOMAINS[di];
+      if (s.ring >= 0 && s.ring < 1) disc(p.x, p.y, rn + ease(s.ring) * 14 * k, ink, (1 - s.ring) * 0.6 * end, lw);
+      disc(p.x, p.y, rn, bg, 1);
+      disc(p.x, p.y, rn, ink, s.flash);
+      disc(p.x, p.y, rn, ink, 0.25 + 0.65 * s.ship, lw);
+      glyph(d.icon, p.x, p.y, rn * 1.05, ink, (0.45 + 0.55 * s.ship) * (1 - s.flash), 1.4 * k);
+      glyph(d.icon, p.x, p.y, rn * 1.05, bg, s.flash, 1.4 * k);
+      if (s.ship > 0) {
+        var bx = p.x + rn * 0.72, by = p.y - rn * 0.72, br = 6 * k * (0.6 + 0.4 * s.ship);
+        disc(bx, by, br, ink, s.ship);
+        glyph(CHECK, bx, by, br * 2, bg, s.ship, 1.5 * k);
+      }
+      if (big) {
+        ctx.save();
+        ctx.fillStyle = ink; ctx.globalAlpha = 0.45 + 0.55 * Math.max(s.ship, s.flash);
+        ctx.font = '600 ' + Math.round(10 * k) + 'px "JetBrains Mono", monospace';
+        ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+        var tw = ctx.measureText(d.name).width, ly = p.y + rn + 6 * k;
+        ctx.save(); ctx.globalAlpha = 0.85; ctx.fillStyle = bg; ctx.fillRect(p.x - tw / 2 - 3 * k, ly - 2 * k, tw + 6 * k, 14 * k); ctx.restore();
+        ctx.fillText(d.name, p.x, ly);
+        ctx.restore();
+      }
+    });
+
+    if (lastSend >= 0) {
+      var pr = (t - lastSend) / 0.9;
+      if (pr < 1) disc(cx, cy, rc + ease(pr) * 20 * k, ink, (1 - pr) * 0.5 * end, lw);
     }
+    disc(cx, cy, ro, ink, 0.18, lw);
+    disc(cx, cy, rc, ink, 1);
+    glyph(PROMPT, cx, cy, rc * 1.1, bg, 1, 1.8 * k);
+    var ang = clock * 1.1 - 1.2, sx = cx + Math.cos(ang) * ro, sy = cy + Math.sin(ang) * ro;
+    disc(sx, sy, 7 * k, bg, 1);
+    glyph(SPARK, sx, sy, 13 * k, ink, 1, 0, clock * 1.5);
+
+    caption(t);
   }
   var lastCycle = -1;
   function frame(now) {
     if (!running) return;
     var clock = (now - t0) / 1000, cyc = Math.floor(clock / CYCLE);
-    if (cyc !== lastCycle) { lastCycle = cyc; newPlan(); }
+    if (cyc !== lastCycle) { lastCycle = cyc; shuffle(); }
     draw(clock % CYCLE, clock);
     raf = requestAnimationFrame(frame);
   }
   function start() { if (running || reduceMotion) return; running = true; t0 = performance.now(); lastCycle = -1; raf = requestAnimationFrame(frame); }
   function stop() { running = false; cancelAnimationFrame(raf); }
 
-  newPlan();
   readColors();
   new ResizeObserver(resize).observe(cv);
-  document.addEventListener('themechange', function () { readColors(); if (!running) draw(4.4); });
+  document.addEventListener('themechange', function () { readColors(); if (!running) draw(STILL); });
   var visible = true;
   new IntersectionObserver(function (en) { visible = en[0].isIntersecting; if (visible && !document.hidden) start(); else stop(); }).observe(cv);
   document.addEventListener('visibilitychange', function () { if (document.hidden) stop(); else if (visible) start(); });
-  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) draw(4.4); });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { if (!running) draw(STILL); });
 })();
