@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saber Azzouzi | Full-Stack &amp; AI Engineer</title>
+<meta name="description" content="Saber Azzouzi, full-stack engineer who ships AI to production: Claude tooling, hybrid RAG, AI agents, .NET, NestJS, Go, React.">
+<meta name="theme-color" content="#000000" id="theme-color-meta">
+<meta property="og:title" content="Saber Azzouzi | Full-Stack & AI Engineer">
+<meta property="og:description" content="Full-stack engineer who ships AI to production. Claude tooling, hybrid RAG, AI agents, .NET, NestJS, Go, React.">
+<meta property="og:type" content="website">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<script>
+(function(){
+  var t = localStorage.getItem('theme') || 'dark';
+  document.documentElement.setAttribute('data-theme', t);
+  document.documentElement.classList.add('js');
+})();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@0,300;0,400;0,700;0,900;1,300;1,400;1,700;1,900&family=Merriweather+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a href="#main" class="skip">Skip to content</a>
+<div id="scroll-progress" aria-hidden="true"></div>
+
+<header id="nav">
+  <div class="nav-inner">
+    <a href="#about" class="nav-logo">fabeure<span>⋆˚｡</span></a>
+    <div class="nav-right">
+      <nav id="dnav" aria-label="Sections">
+        <a href="#about" class="nav-a" data-s="about">About</a>
+        <a href="#experience" class="nav-a" data-s="experience">Experience</a>
+        <a href="#projects" class="nav-a" data-s="projects">Projects</a>
+        <a href="#skills" class="nav-a" data-s="skills">Skills</a>
+        <a href="#deep-dive" class="nav-a" data-s="deep-dive">Deep dive</a>
+        <a href="#impact" class="nav-a" data-s="impact">Impact</a>
+        <a href="#education" class="nav-a" data-s="education">Education</a>
+        <a href="resume.pdf" class="nav-cta" target="_blank" rel="noopener">Resume <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4z"/></svg></a>
+        <a href="#contact" class="nav-a" data-s="contact">Contact</a>
+      </nav>
+      <button id="thm" class="icon-btn" type="button" aria-label="Switch color theme">
+        <svg class="ico-sun" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 18a6 6 0 1 1 0-12 6 6 0 0 1 0 12zm0-2a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM11 1h2v3h-2V1zm0 19h2v3h-2v-3zM3.515 4.929l1.414-1.414L7.05 5.636 5.636 7.05 3.515 4.93zM16.95 18.364l1.414-1.414 2.121 2.121-1.414 1.414-2.121-2.121zm2.121-14.85 1.414 1.415-2.121 2.121-1.414-1.414 2.121-2.121zM5.636 16.95l1.414 1.414-2.121 2.121-1.414-1.414 2.121-2.121zM23 11v2h-3v-2h3zM4 11v2H1v-2h3z"/></svg>
+        <svg class="ico-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 7a7 7 0 0 0 12 4.9v.1c0 5.523-4.477 10-10 10S2 17.523 2 12 6.477 2 12 2h.1A6.979 6.979 0 0 0 10 7zm-6 5a8 8 0 0 0 15.062 3.762A9 9 0 0 1 8.238 4.938 7.999 7.999 0 0 0 4 12z"/></svg>
+      </button>
+      <button id="hbg" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mob-menu">
+        <span class="hbar"></span><span class="hbar"></span><span class="hbar"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div id="mob-overlay"></div>
+<nav id="mob-menu" aria-label="Sections">
+  <p class="mob-note">full-stack &amp; ai engineer</p>
+  <a href="#about">about</a>
+  <a href="#experience">experience</a>
+  <a href="#projects">projects</a>
+  <a href="#skills">skills</a>
+  <a href="#deep-dive">deep dive</a>
+  <a href="#impact">impact</a>
+  <a href="#education">education</a>
+  <a href="resume.pdf" target="_blank" rel="noopener">resume</a>
+  <a href="#contact">contact</a>
+</nav>
+
+<button id="btt" type="button" aria-label="Back to top">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 7.83V20h-2V7.83l-5.36 5.36-1.42-1.42L12 4l7.78 7.77-1.42 1.42L13 7.83z"/></svg>
+</button>
+
+<main id="main">
+
+<section id="about" class="anch">
+  <div class="bg-lines"></div>
+  <div class="orb" style="width:500px;height:500px;top:-150px;right:-180px"></div>
+  <div class="orb" style="width:320px;height:320px;bottom:-80px;left:-100px"></div>
+
+  <div class="container">
+    <div class="hero-grid">
+      <div class="hero-text">
+        <h1 class="hero-h1 hero-a d2">Hi, I'm<br><em>Saber!</em></h1>
+        <div class="hero-typ hero-a d3"><svg class="chev" viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg><span id="typ">Full-stack engineer</span><span class="cur" aria-hidden="true"></span></div>
+
+        <div class="hero-socials hero-a d4">
+          <a href="https://github.com/Fabeure" target="_blank" rel="noopener" class="hero-social-link" aria-label="GitHub profile"><img src="https://api.iconify.design/skill-icons/github-dark.svg" alt="" width="22" height="22"></a>
+          <a href="https://www.linkedin.com/in/saber-azzaouzi-710099273" target="_blank" rel="noopener" class="hero-social-link" aria-label="LinkedIn profile"><img src="https://api.iconify.design/devicon/linkedin.svg" alt="" width="22" height="22"></a>
+          <a href="mailto:sazaouzi@gmail.com" class="hero-social-link" aria-label="Email me"><img src="https://api.iconify.design/logos/google-gmail.svg" alt="" width="22" height="22"></a>
+        </div>
+
+        <p class="hero-p hero-a d4">
+          I'm a full-stack engineer who ships AI to production, and I go by <strong>@Fabeure</strong> on GitHub.
+          I'm currently a <strong>Software Engineer</strong> at <strong>Neuroflash</strong>, building Claude tooling, an MCP-based knowledge platform
+          and a hybrid RAG system whose retrieval prototype lifted <strong>nDCG@5 from 0.08 to 0.90</strong>.
+          Before that I spent two years at <strong>Medius</strong> building .NET, NestJS and Azure APIs that serve <strong>millions of requests a day</strong>.
+        </p>
+        <p class="hero-p hero-a d5">
+          I studied <strong>Computer Science</strong> at INSAT (Master's) and work in <strong>English, French and Arabic</strong>.
+          For the full picture, check out my <a href="resume.pdf" target="_blank" rel="noopener" class="text-link">resume</a>.
+        </p>
+        <div class="hero-status hero-a d6">
+          <span class="status"><span class="pulse" aria-hidden="true"></span>Open to opportunities · EU or remote</span>
+        </div>
+      </div>
+
+      <div class="hero-canvas">
+        <div class="graph-frame">
+          <canvas id="graph" role="img" aria-label="Animation of hybrid retrieval: a query is matched by keyword and vector search, and the results are fused into a ranked top five."></canvas>
+          <div class="graph-cap" aria-hidden="true"><span>bm25 + vector · rrf</span><span>nDCG@5 <b>0.90</b></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <a href="#experience" class="scroll-hint" aria-label="Scroll to experience"><span>SCROLL</span><i></i></a>
+</section>
+
+<div class="divider"></div>
+
+<section id="experience" class="anch section" style="background:var(--bg1)">
+  <div class="container">
+    <h2 class="sec-title">Professional <em>Journey</em></h2>
+    <p class="sec-sub">Three roles across AI tooling, retrieval systems and high-traffic APIs. Open a card for the details.</p>
+
+    <div class="tl sfade">
+      <div class="exp-c" role="button" tabindex="0" aria-expanded="true" aria-controls="exp-1">
+        <div class="tl-dot"></div>
+        <div class="exp-inner">
+          <div class="exp-logo" aria-hidden="true">N</div>
+          <div style="flex:1;min-width:0">
+            <div class="exp-dt">Neuroflash GmbH · Germany (Remote)</div>
+            <h3 class="exp-role">Software Engineer</h3>
+            <p class="exp-when">Jan 2026 – Present</p>
+            <span class="exp-toggle"><span class="lbl">Show less</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.17 16.95 8.2l1.41 1.42L12 15.98 5.64 9.62 7.05 8.2 12 13.17z"/></svg></span>
+            <div class="exp-details" id="exp-1"><div><div class="exp-list">
+              <div class="bul"><span>Developed <strong>custom Claude tooling</strong> that speeds up employees' daily tasks.</span></div>
+              <div class="bul"><span>Set up a <strong>human / agent accessible platform</strong> for knowledge sharing, built with <strong>Go</strong>, <strong>MCPs</strong> and <strong>Next.js</strong>.</span></div>
+              <div class="bul"><span>Designed a production-scale <strong>hybrid RAG system</strong> for PAI, the company's internal Claude-based AI platform (p95 &lt; 1 s SLO, Postgres + pgvector with HNSW on Cloud Run), and built a working <strong>Go prototype</strong> of its retrieval layer.</span></div>
+              <div class="bul"><span>Built a golden-set retrieval eval with per-stage ablations, lifting <strong>nDCG@5 from 0.08 to 0.90</strong> on 35 cases with zero permission leaks.</span></div>
+              <div class="bul"><span>Integrated company tools with external services such as <strong>HubSpot</strong>, <strong>GitHub</strong> and <strong>Stripe</strong>.</span></div>
+              <div class="bul"><span>Maintained the company's main app across <strong>backend, frontend and DevOps</strong> tickets.</span></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-c" role="button" tabindex="0" aria-expanded="false" aria-controls="exp-2">
+        <div class="tl-dot"></div>
+        <div class="exp-inner">
+          <div class="exp-logo" aria-hidden="true">M</div>
+          <div style="flex:1;min-width:0">
+            <div class="exp-dt">Medius (formerly Expensya) · Poland (Remote)</div>
+            <h3 class="exp-role">Fullstack Engineer</h3>
+            <p class="exp-when">Oct 2023 – Dec 2025</p>
+            <span class="exp-toggle"><span class="lbl">View details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.17 16.95 8.2l1.41 1.42L12 15.98 5.64 9.62 7.05 8.2 12 13.17z"/></svg></span>
+            <div class="exp-details" id="exp-2"><div><div class="exp-list">
+              <div class="bul"><span>Designed and implemented scalable APIs and background workers with <strong>.NET</strong>, <strong>NestJS</strong> and <strong>Azure Functions</strong> that serve <strong>millions of requests per day</strong>.</span></div>
+              <div class="bul"><span>Designed and implemented UI features with <strong>React</strong>, <strong>Angular</strong> and <strong>TypeScript</strong>.</span></div>
+              <div class="bul"><span>Reduced testing cycle times by <strong>30%</strong> with AI-generated test suites, using LLMs and custom CI/CD pipelines powered by Python.</span></div>
+              <div class="bul"><span>Mentored junior developers through pair programming and structured onboarding, cutting ramp-up time by <strong>30%</strong>.</span></div>
+              <div class="bul"><span>Contributed to code reviews, debugging and performance optimization across production environments.</span></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="exp-c" role="button" tabindex="0" aria-expanded="false" aria-controls="exp-3">
+        <div class="tl-dot"></div>
+        <div class="exp-inner">
+          <div class="exp-logo" aria-hidden="true">M</div>
+          <div style="flex:1;min-width:0">
+            <div class="exp-dt">Medius · Poland (Remote)</div>
+            <h3 class="exp-role">AI Engineer, Internship</h3>
+            <p class="exp-when">Jul 2025 – Sep 2025</p>
+            <span class="exp-toggle"><span class="lbl">View details</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.17 16.95 8.2l1.41 1.42L12 15.98 5.64 9.62 7.05 8.2 12 13.17z"/></svg></span>
+            <div class="exp-details" id="exp-3"><div><div class="exp-list">
+              <div class="bul"><span>Developed a <strong>custom AI agent</strong> that searches the web for legal rate updates across several scopes of Medius.</span></div>
+              <div class="bul"><span>Set up the <strong>.NET</strong> infrastructure that triggers the agent automatically and handles its responses.</span></div>
+              <div class="bul"><span>Integrated the agent with <strong>Microsoft Teams</strong> for seamless notifications.</span></div>
+            </div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="projects" class="anch section" style="background:var(--bg0)">
+  <div class="container">
+    <h2 class="sec-title">Things I've <em>Built</em></h2>
+    <p class="sec-sub">Production systems and side projects. Pick a card to see what it does and what it runs on.</p>
+
+    <div class="proj-fan" id="fan">
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="34" y="40" width="152" height="140" rx="8" opacity=".5"/>
+          <path d="M34 62h152" opacity=".5"/>
+          <circle cx="46" cy="51" r="2.5" fill="currentColor" stroke="none"/><circle cx="55" cy="51" r="2.5" fill="currentColor" stroke="none" opacity=".6"/><circle cx="64" cy="51" r="2.5" fill="currentColor" stroke="none" opacity=".35"/>
+          <g stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m48 80 4 4 7-8"/><path d="m48 100 4 4 7-8"/><path d="m48 120 4 4 7-8"/><path d="m48 140 4 4 7-8" opacity=".55"/></g>
+          <g fill="currentColor" stroke="none"><rect x="68" y="78" width="80" height="4" rx="2" opacity=".55"/><rect x="68" y="98" width="96" height="4" rx="2" opacity=".55"/><rect x="68" y="118" width="64" height="4" rx="2" opacity=".55"/><rect x="68" y="138" width="88" height="4" rx="2" opacity=".3"/></g>
+          <rect x="48" y="158" width="124" height="6" rx="3" opacity=".5"/><rect x="48" y="158" width="87" height="6" rx="3" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">AI Test Suites</span><span class="proj-fan-tech">Python · LLMs</span></span>
+      </button>
+
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="96" cy="100" r="54" opacity=".6"/>
+          <ellipse cx="96" cy="100" rx="24" ry="54" opacity=".45"/><path d="M96 46v108M42 100h108M50 72h92M50 128h92" opacity=".35"/>
+          <rect x="118" y="132" width="76" height="40" rx="8" fill="var(--bg0)" opacity=".95"/>
+          <circle cx="132" cy="146" r="5" fill="currentColor" stroke="none"/>
+          <g fill="currentColor" stroke="none" opacity=".55"><rect x="142" y="143" width="40" height="4" rx="2"/><rect x="128" y="157" width="52" height="4" rx="2"/></g>
+          <path d="m150 80 18-18m0 0h-12m12 0v12" stroke-width="1.5" opacity=".7"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">Legal AI Agent</span><span class="proj-fan-tech">.NET · Web agent</span></span>
+      </button>
+
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <g opacity=".4"><path d="M44 112 92 58M44 112l58 6M44 112l40 58M44 112l112-62" stroke-dasharray="3 4"/><path d="m44 112 76 30M44 112l126 4M44 112l64 64"/></g>
+          <circle cx="44" cy="112" r="14" opacity=".35"/><circle cx="44" cy="112" r="6" fill="currentColor" stroke="none"/>
+          <g fill="currentColor" stroke="none" opacity=".45"><circle cx="92" cy="58" r="3"/><circle cx="102" cy="118" r="3"/><circle cx="84" cy="170" r="3"/><circle cx="156" cy="50" r="3"/><circle cx="140" cy="196" r="2.5"/><circle cx="182" cy="160" r="2.5"/><circle cx="70" cy="40" r="2.5"/></g>
+          <g fill="currentColor" stroke="none"><circle cx="120" cy="142" r="4"/><circle cx="170" cy="116" r="4"/><circle cx="108" cy="176" r="4"/></g>
+          <circle cx="120" cy="142" r="9" opacity=".6"/><circle cx="170" cy="116" r="9" opacity=".6"/><circle cx="108" cy="176" r="9" opacity=".6"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">PAI Hybrid RAG</span><span class="proj-fan-tech">Go · pgvector</span></span>
+      </button>
+
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <rect x="46" y="58" width="128" height="88" rx="10" opacity=".35" transform="rotate(-9 110 102)"/>
+          <rect x="46" y="58" width="128" height="88" rx="10" opacity=".55" transform="rotate(5 110 102)"/>
+          <rect x="46" y="58" width="128" height="88" rx="10" fill="var(--bg0)" fill-opacity=".9"/>
+          <g fill="currentColor" stroke="none"><rect x="60" y="74" width="56" height="6" rx="3"/><rect x="60" y="90" width="96" height="4" rx="2" opacity=".5"/><rect x="60" y="100" width="84" height="4" rx="2" opacity=".5"/><rect x="60" y="110" width="66" height="4" rx="2" opacity=".5"/></g>
+          <rect x="60" y="124" width="40" height="12" rx="6" opacity=".7"/><rect x="106" y="124" width="40" height="12" rx="6" opacity=".35"/>
+          <path d="M70 182h80" opacity=".4"/><path d="M70 182h52" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">Studyflux</span><span class="proj-fan-tech">React · .NET 8</span></span>
+      </button>
+
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <g opacity=".45"><path d="m110 104-58-40M110 104l60-42M110 104l-66 40M110 104l70 36M110 104l-24 74M110 104l30 72"/></g>
+          <circle cx="110" cy="104" r="22" fill="var(--bg0)"/><circle cx="110" cy="104" r="30" opacity=".3"/>
+          <text x="110" y="108" text-anchor="middle" fill="currentColor" stroke="none" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">MCP</text>
+          <rect x="42" y="54" width="20" height="20" rx="4" fill="var(--bg0)"/><rect x="160" y="52" width="20" height="20" rx="4" fill="var(--bg0)"/>
+          <path d="m44 134 10-6 10 6v12l-10 6-10-6z" fill="var(--bg0)"/><path d="m170 130 10-6 10 6v12l-10 6-10-6z" fill="var(--bg0)"/>
+          <circle cx="86" cy="180" r="8" fill="var(--bg0)"/><circle cx="140" cy="178" r="8" fill="var(--bg0)"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">Knowledge Hub</span><span class="proj-fan-tech">Go · MCP</span></span>
+      </button>
+
+      <button class="proj-fan-card" type="button" aria-pressed="false">
+        <svg viewBox="0 0 220 300" fill="none" stroke="currentColor" aria-hidden="true">
+          <g opacity=".5" stroke-linecap="square"><path d="M40 40h140v160H40z"/><path d="M40 72h44M108 40v32h40M180 104h-44v32M72 104v64h32M40 136h12M104 104v32M136 168h44M148 136v32M72 200v-32"/></g>
+          <path d="M56 56h36v32h32v32h-32v32h48v32h36" stroke-width="2" stroke-dasharray="2 5" stroke-linecap="round"/>
+          <g fill="currentColor" stroke="none"><circle cx="56" cy="56" r="4"/><circle cx="124" cy="120" r="3" opacity=".6"/><circle cx="92" cy="152" r="3" opacity=".6"/><circle cx="140" cy="184" r="3" opacity=".6"/></g>
+          <circle cx="176" cy="184" r="7"/><circle cx="176" cy="184" r="2.5" fill="currentColor" stroke="none"/>
+        </svg>
+        <span class="proj-fan-label"><span class="proj-fan-title">Bitmaze</span><span class="proj-fan-tech">Neural nets · GA</span></span>
+      </button>
+    </div>
+
+    <div id="fan-details" aria-live="polite">
+      <div>
+        <div class="card static fan-card" id="fan-card">
+          <div class="card-header">
+            <h3 id="det-title"></h3>
+            <div class="card-header-links" id="det-links"></div>
+          </div>
+          <p class="det-where" id="det-where"></p>
+          <div class="tag-row" id="det-tags"></div>
+          <div class="det-desc" id="det-desc"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="center-cta lft">
+      <p>These are the highlights. Repositories, experiments and works in progress live on GitHub.</p>
+      <a href="https://github.com/Fabeure" target="_blank" rel="noopener" class="btn-g">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2C6.475 2 2 6.475 2 12a9.994 9.994 0 0 0 6.838 9.488c.5.087.687-.213.687-.476 0-.237-.013-1.024-.013-1.862-2.512.463-3.162-.612-3.362-1.175-.113-.288-.6-1.175-1.025-1.413-.35-.187-.85-.65-.013-.662.788-.013 1.35.725 1.538 1.025.9 1.512 2.338 1.087 2.912.825.088-.65.35-1.087.638-1.337-2.225-.25-4.55-1.113-4.55-4.938 0-1.088.387-1.987 1.025-2.688-.1-.25-.45-1.275.1-2.65 0 0 .837-.262 2.75 1.026a9.28 9.28 0 0 1 2.5-.338c.85 0 1.7.112 2.5.337 1.912-1.3 2.75-1.024 2.75-1.024.55 1.375.2 2.4.1 2.65.637.7 1.025 1.587 1.025 2.687 0 3.838-2.337 4.688-4.562 4.938.362.312.675.912.675 1.85 0 1.337-.013 2.412-.013 2.75 0 .262.188.574.688.474A10.016 10.016 0 0 0 22 12c0-5.525-4.475-10-10-10z"/></svg>
+        View all on GitHub
+      </a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="skills" class="anch section" style="background:var(--bg0)">
+  <div class="bg-lines"></div>
+  <div class="container">
+    <h2 class="sec-title">Core <em>Competencies</em></h2>
+    <p class="sec-sub">Languages, frameworks and platforms across the stack and the AI pipeline.</p>
+
+    <div class="skills-grid">
+      <div class="term lft">
+        <div class="term-bar">
+          <span class="td td-r"></span><span class="td td-y"></span><span class="td td-g"></span>
+          <span class="term-fname">saber@dev ~ stack.json</span>
+        </div>
+        <div class="term-body" id="term-body">
+          <div><span class="tc">// Technical stack: Saber Azzouzi</span></div>
+          <div>{</div>
+          <div>&nbsp;&nbsp;<span class="tk">"role"</span>: <span class="ts">"Full-Stack / AI Engineer"</span>,</div>
+          <div>&nbsp;&nbsp;<span class="tk">"backend"</span>: [ <span class="ts">"C#"</span>, <span class="ts">".NET"</span>, <span class="ts">"NestJS"</span>, <span class="ts">"Go"</span>, <span class="ts">"FastAPI"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"frontend"</span>: [ <span class="ts">"TypeScript"</span>, <span class="ts">"React"</span>, <span class="ts">"Angular"</span>, <span class="ts">"Next.js"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"ai"</span>: [ <span class="ts">"Claude"</span>, <span class="ts">"MCP"</span>, <span class="ts">"RAG"</span>, <span class="ts">"Agents"</span>, <span class="ts">"Evals"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"data"</span>: [ <span class="ts">"PostgreSQL"</span>, <span class="ts">"pgvector"</span>, <span class="ts">"MongoDB"</span>, <span class="ts">"Redis"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"cloud"</span>: [ <span class="ts">"Azure"</span>, <span class="ts">"GCP"</span>, <span class="ts">"AWS"</span>, <span class="ts">"Docker"</span>, <span class="ts">"Terraform"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"speaks"</span>: [ <span class="ts">"English"</span>, <span class="ts">"French"</span>, <span class="ts">"Arabic"</span> ],</div>
+          <div>&nbsp;&nbsp;<span class="tk">"ships_ai_to_production"</span>: <span class="tb">true</span><span class="cur" aria-hidden="true"></span></div>
+          <div>}</div>
+        </div>
+      </div>
+
+      <div class="skill-cats rgt">
+        <div>
+          <div class="scat">Languages &amp; Frameworks</div>
+          <div class="pill-row">
+            <span class="pill"><img src="https://api.iconify.design/logos/c-sharp.svg" alt="" loading="lazy">C#</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/dotnet.svg" alt="" loading="lazy">.NET</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/typescript-icon.svg" alt="" loading="lazy">TypeScript</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/go.svg" alt="" loading="lazy">Go</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/python.svg" alt="" loading="lazy">Python</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/nestjs.svg" alt="" loading="lazy">NestJS</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/nodejs-icon.svg" alt="" loading="lazy">Node.js</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/react.svg" alt="" loading="lazy">React</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/angular-icon.svg" alt="" loading="lazy">Angular</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/logos/nextjs-icon.svg" alt="" loading="lazy">Next.js</span>
+            <span class="pill"><img src="https://api.iconify.design/devicon/fastapi.svg" alt="" loading="lazy">FastAPI</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/graphql.svg" alt="" loading="lazy">GraphQL</span>
+          </div>
+        </div>
+        <div>
+          <div class="scat">AI &amp; Machine Learning</div>
+          <div class="pill-row">
+            <span class="pill"><img src="https://api.iconify.design/logos/claude-icon.svg" alt="" loading="lazy">Claude</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/simple-icons/modelcontextprotocol.svg" alt="" loading="lazy">MCP</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/simple-icons/openai.svg" alt="" loading="lazy">OpenAI</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/simple-icons/langchain.svg" alt="" loading="lazy">LangGraph</span>
+            <span class="pill">RAG &amp; Hybrid Search</span>
+            <span class="pill">Agent Evals</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/pytorch-icon.svg" alt="" loading="lazy">PyTorch</span>
+            <span class="pill"><img src="https://api.iconify.design/devicon/scikitlearn.svg" alt="" loading="lazy">scikit-learn</span>
+            <span class="pill"><img src="https://api.iconify.design/devicon/pandas.svg" alt="" loading="lazy">Pandas</span>
+          </div>
+        </div>
+        <div>
+          <div class="scat">Data</div>
+          <div class="pill-row">
+            <span class="pill"><img src="https://api.iconify.design/logos/postgresql.svg" alt="" loading="lazy">PostgreSQL</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/mongodb-icon.svg" alt="" loading="lazy">MongoDB</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/redis.svg" alt="" loading="lazy">Redis</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/simple-icons/apachekafka.svg" alt="" loading="lazy">Kafka</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/simple-icons/clickhouse.svg" alt="" loading="lazy">ClickHouse</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/elasticsearch.svg" alt="" loading="lazy">Elasticsearch</span>
+          </div>
+        </div>
+        <div>
+          <div class="scat">Cloud &amp; DevOps</div>
+          <div class="pill-row">
+            <span class="pill"><img src="https://api.iconify.design/logos/microsoft-azure.svg" alt="" loading="lazy">Azure</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/google-cloud.svg" alt="" loading="lazy">GCP</span>
+            <span class="pill"><img class="mono-ico" src="https://api.iconify.design/logos/aws.svg" alt="" loading="lazy">AWS</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/docker-icon.svg" alt="" loading="lazy">Docker</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/kubernetes.svg" alt="" loading="lazy">Kubernetes</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/terraform-icon.svg" alt="" loading="lazy">Terraform</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/github-actions.svg" alt="" loading="lazy">GitHub Actions</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/grafana.svg" alt="" loading="lazy">Grafana</span>
+          </div>
+        </div>
+        <div>
+          <div class="scat">Testing</div>
+          <div class="pill-row">
+            <span class="pill">xUnit</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/jest.svg" alt="" loading="lazy">Jest</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/playwright.svg" alt="" loading="lazy">Playwright</span>
+            <span class="pill"><img src="https://api.iconify.design/logos/cypress-icon.svg" alt="" loading="lazy">Cypress</span>
+            <span class="pill">PyTest</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="deep-dive" class="anch section" style="background:var(--bg1)">
+  <div class="container">
+    <h2 class="sec-title">From 0.08 to <em>0.90</em></h2>
+    <p class="sec-sub">How a hybrid retrieval prototype beat keyword search on a golden-set eval.</p>
+
+    <article class="card-accent dive up">
+      <div class="dive-viz" id="dive-viz">
+        <div>
+          <div class="bar-label dim"><span>Existing keyword search</span><b>0.08</b></div>
+          <div class="bar dim"><i style="--w:8%"></i></div>
+        </div>
+        <div>
+          <div class="bar-label"><span>Hybrid + RRF + re-rank</span><b>0.90</b></div>
+          <div class="bar"><i style="--w:90%"></i></div>
+        </div>
+        <p class="dive-axis">nDCG@5 · 35-case golden set</p>
+        <div class="pipe" aria-label="Pipeline: chunking, BM25 and vector retrieval, reciprocal rank fusion, re-ranking, permission and PII filtering, delivery to Claude Code">
+          <span>chunk</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
+          <span>bm25 + vector</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
+          <span>rrf</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
+          <span>re-rank</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
+          <span>permissions · pii</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m13.17 12-4.95-4.95 1.42-1.41L16 12l-6.36 6.36-1.42-1.41z"/></svg>
+          <span>claude code</span>
+        </div>
+      </div>
+      <div class="dive-body">
+        <h3>Hybrid retrieval for PAI, Neuroflash's internal Claude platform</h3>
+        <p>I designed a production-scale hybrid RAG system sized for the sales team (p95 &lt; 1 s SLO, Postgres + pgvector with HNSW on Cloud Run), then built a working Go prototype of the retrieval layer and measured it against a golden set.</p>
+        <div class="det-desc">
+          <div class="bul"><span>Type-aware chunking, <strong>BM25 + vector retrieval</strong> fused with <strong>Reciprocal Rank Fusion</strong>, then re-ranking.</span></div>
+          <div class="bul"><span><strong>Permission filtering</strong>, <strong>PII redaction</strong> and prompt-injection flags before anything reaches the model.</span></div>
+          <div class="bul"><span>Delivered to Claude Code through a <strong>prompt hook</strong> and an <strong>MCP tool</strong>.</span></div>
+          <div class="bul"><span>Per-stage ablations: <strong>zero permission leaks</strong> and <strong>no false context injections</strong>.</span></div>
+        </div>
+        <div class="chips-wrap"><span class="mchip">nDCG@5 0.08 → 0.90</span><span class="mchip">0 permission leaks</span><span class="mchip">p95 &lt; 1 s SLO</span></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="impact" class="anch section" style="background:var(--bg0)">
+  <div class="container">
+    <h2 class="sec-title">Measured <em>Impact</em></h2>
+    <p class="sec-sub">Numbers from shipped work, and the certifications behind the ML side.</p>
+
+    <div class="ledger sfade">
+      <div class="ledger-row"><div class="ledger-n">Millions</div><p class="ledger-t">of requests per day served by the .NET, NestJS and Azure Functions APIs and background workers I designed and built.</p><span class="ledger-org">Medius</span></div>
+      <div class="ledger-row"><div class="ledger-n">−30<small>%</small></div><p class="ledger-t">testing cycle time, by generating test suites with LLMs inside custom CI/CD pipelines.</p><span class="ledger-org">Medius</span></div>
+      <div class="ledger-row"><div class="ledger-n">−30<small>%</small></div><p class="ledger-t">ramp-up time for junior developers, through pair programming and structured onboarding.</p><span class="ledger-org">Medius</span></div>
+      <div class="ledger-row"><div class="ledger-n">+35<small>%</small></div><p class="ledger-t">engagement on Studyflux after designing and building its UI from scratch.</p><span class="ledger-org">Studyflux</span></div>
+      <div class="ledger-row"><div class="ledger-n">−20<small>%</small></div><p class="ledger-t">API response times on Studyflux, with a .NET 8 backend built for AI workloads.</p><span class="ledger-org">Studyflux</span></div>
+    </div>
+
+    <div class="card static up" style="padding:1.8rem">
+      <div class="cert-head">
+        <div class="badge-ico"><img src="https://api.iconify.design/ri/award-line.svg" alt=""></div>
+        <h3>Certifications</h3>
+      </div>
+      <a class="cert-row" href="https://learn.nvidia.com/certificates?id=172ca6eebc5047fbbc3ff7601c5b23d0" target="_blank" rel="noopener"><span class="cert-dot"></span>Fundamentals of Accelerated Computing with CUDA C/C++<span class="cert-org">NVIDIA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4z"/></svg></a>
+      <a class="cert-row" href="https://learn.nvidia.com/certificates?id=30b7fbda19e2419eb85d67e3e680a756" target="_blank" rel="noopener"><span class="cert-dot"></span>Getting Started with Deep Learning<span class="cert-org">NVIDIA</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 8.4 7.4 17 6 15.6 14.6 7H7V5h11v11h-2V8.4z"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="education" class="anch section" style="background:var(--bg1)">
+  <div class="bg-lines"></div>
+  <div class="container">
+    <h2 class="sec-title">Academic <em>Foundation</em></h2>
+    <p class="sec-sub">A Master's in Computer Science, then three working languages.</p>
+    <div class="edu-grid sfade">
+      <div class="card edu-card">
+        <div class="edu-top">
+          <div>
+            <h3>INSAT</h3>
+            <p>Master's · Computer Science · Tunisia</p>
+          </div>
+          <div class="date-pill">2021 – 2026</div>
+        </div>
+      </div>
+      <div class="card edu-card">
+        <div class="edu-top"><div><h3>Languages</h3><p>Professional proficiency or above</p></div></div>
+        <div class="hr"></div>
+        <div class="lang-row"><b>English</b><span>Professional</span></div>
+        <div class="lang-row"><b>French</b><span>Professional</span></div>
+        <div class="lang-row"><b>Arabic</b><span>Professional</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="resume" class="anch section" style="background:var(--bg0);text-align:center">
+  <div class="container">
+    <h2 class="sec-title">Complete <em>Profile</em></h2>
+    <div class="up" style="max-width:480px;margin:2.5rem auto 0">
+      <div class="card resume-card">
+        <div class="resume-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10h5l-6 6-6-6h5V3h2v7zm-9 9h16v-7h2v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8h2v7z"/></svg></div>
+        <p>Experience, projects, skills and certifications on two pages. View it in the browser or download the PDF.</p>
+        <div class="contact-actions" style="margin:0">
+          <a href="resume.pdf" download="Saber-Azzouzi-CV.pdf" class="btn-g"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10h5l-6 6-6-6h5V3h2v7zm-9 9h16v-7h2v8a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1v-8h2v7z"/></svg>Download CV</a>
+          <a href="resume.pdf" target="_blank" rel="noopener" class="btn-o">Open in browser</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section id="contact" class="anch section" style="background:var(--bg1);text-align:center">
+  <div class="bg-lines"></div>
+  <div class="orb" style="width:420px;height:420px;top:50%;left:50%;transform:translate(-50%,-50%)"></div>
+  <div class="container">
+    <div class="up">
+      <h2 class="contact-h">Let's ship<br><em>something.</em></h2>
+      <p class="contact-p">Open to AI engineering and full-stack roles, remote from Tunisia or relocating to Spain, France, Germany or Italy. Email is the fastest way to reach me.</p>
+      <div class="contact-icons">
+        <a href="https://github.com/Fabeure" target="_blank" rel="noopener" class="hero-social-link" aria-label="GitHub profile"><img src="https://api.iconify.design/skill-icons/github-dark.svg" alt="" width="22" height="22"></a>
+        <a href="https://www.linkedin.com/in/saber-azzaouzi-710099273" target="_blank" rel="noopener" class="hero-social-link" aria-label="LinkedIn profile"><img src="https://api.iconify.design/devicon/linkedin.svg" alt="" width="22" height="22"></a>
+        <a href="mailto:sazaouzi@gmail.com" class="hero-social-link" aria-label="Email me"><img src="https://api.iconify.design/logos/google-gmail.svg" alt="" width="22" height="22"></a>
+      </div>
+      <div class="contact-actions">
+        <a href="mailto:sazaouzi@gmail.com" class="btn-g" style="text-transform:none;letter-spacing:.04em"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1zm17 4.238-7.928 7.1L4 7.216V19h16V7.238zM4.511 5l7.55 6.662L19.502 5H4.511z"/></svg>sazaouzi@gmail.com</a>
+        <button type="button" class="btn-o" id="copy-email" data-email="sazaouzi@gmail.com"><span class="copy-label"><span>Copy address</span><span>Copied</span></span></button>
+      </div>
+      <div class="foot-line"></div>
+      <p class="foot">© <span id="year">2026</span> Saber Azzouzi · End of file.</p>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
